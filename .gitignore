@@ -1,0 +1,46 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Data & Model Artifacts
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+artifacts/models/*
+!artifacts/models/.gitkeep
+*.joblib
+*.pkl
+
+# Frontend / Node
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Terraform / Infrastructure
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

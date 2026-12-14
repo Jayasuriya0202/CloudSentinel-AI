@@ -1,0 +1,11 @@
+# Core ML, visualization, API, and testing dependencies
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+joblib==1.6.0
+matplotlib==3.11.2
+pytest==9.2.0
+fastapi==0.166.0
+uvicorn==0.56.0
+pydantic==2.14.4
+httpx==0.29.0

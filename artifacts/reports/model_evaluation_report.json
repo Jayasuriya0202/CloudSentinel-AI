@@ -1,0 +1,140 @@
+{
+  "model_name": "CloudSentinel-IsolationForest",
+  "model_version": "1.0.0",
+  "training_records": 31500,
+  "feature_count": 53,
+  "best_hyperparameters": {
+    "n_estimators": 100,
+    "max_samples": 1024,
+    "max_features": 0.7,
+    "contamination": "auto",
+    "random_state": 42
+  },
+  "tuning_trials": 12,
+  "isolation_forest": {
+    "val": {
+      "threshold": 0.094476,
+      "precision": 0.955621,
+      "recall": 0.861333,
+      "f1": 0.906031,
+      "roc_auc": 0.990826,
+      "pr_auc": 0.946173,
+      "false_positive_rate": 0.004444,
+      "confusion_matrix": {
+        "tn": 6720,
+        "fp": 30,
+        "fn": 104,
+        "tp": 646
+      },
+      "support_positive": 750,
+      "support_negative": 6750
+    },
+    "test": {
+      "threshold": 0.094476,
+      "precision": 0.952802,
+      "recall": 0.861333,
+      "f1": 0.904762,
+      "roc_auc": 0.991591,
+      "pr_auc": 0.948502,
+      "false_positive_rate": 0.004741,
+      "confusion_matrix": {
+        "tn": 6718,
+        "fp": 32,
+        "fn": 104,
+        "tp": 646
+      },
+      "support_positive": 750,
+      "support_negative": 6750
+    },
+    "test_per_scenario": {
+      "cpu_saturation": {
+        "total": 150,
+        "detected": 149,
+        "recall": 0.993333
+      },
+      "memory_leak": {
+        "total": 150,
+        "detected": 54,
+        "recall": 0.36
+      },
+      "disk_exhaustion": {
+        "total": 150,
+        "detected": 150,
+        "recall": 1.0
+      },
+      "network_congestion": {
+        "total": 150,
+        "detected": 150,
+        "recall": 1.0
+      },
+      "application_degradation": {
+        "total": 150,
+        "detected": 143,
+        "recall": 0.953333
+      }
+    }
+  },
+  "baseline": {
+    "val": {
+      "threshold": 4.942045,
+      "precision": 0.978229,
+      "recall": 0.898667,
+      "f1": 0.936762,
+      "roc_auc": 0.995811,
+      "pr_auc": 0.979203,
+      "false_positive_rate": 0.002222,
+      "confusion_matrix": {
+        "tn": 6735,
+        "fp": 15,
+        "fn": 76,
+        "tp": 674
+      },
+      "support_positive": 750,
+      "support_negative": 6750
+    },
+    "test": {
+      "threshold": 4.942045,
+      "precision": 0.981022,
+      "recall": 0.896,
+      "f1": 0.936585,
+      "roc_auc": 0.994328,
+      "pr_auc": 0.978287,
+      "false_positive_rate": 0.001926,
+      "confusion_matrix": {
+        "tn": 6737,
+        "fp": 13,
+        "fn": 78,
+        "tp": 672
+      },
+      "support_positive": 750,
+      "support_negative": 6750
+    },
+    "test_per_scenario": {
+      "cpu_saturation": {
+        "total": 150,
+        "detected": 150,
+        "recall": 1.0
+      },
+      "memory_leak": {
+        "total": 150,
+        "detected": 72,
+        "recall": 0.48
+      },
+      "disk_exhaustion": {
+        "total": 150,
+        "detected": 150,
+        "recall": 1.0
+      },
+      "network_congestion": {
+        "total": 150,
+        "detected": 150,
+        "recall": 1.0
+      },
+      "application_degradation": {
+        "total": 150,
+        "detected": 150,
+        "recall": 1.0
+      }
+    }
+  }
+}

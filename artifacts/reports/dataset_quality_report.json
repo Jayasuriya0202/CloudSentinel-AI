@@ -1,0 +1,167 @@
+{
+  "dataset_summary": {
+    "total_records": 50000,
+    "num_instances": 5,
+    "normal_records": 45000,
+    "anomalous_records": 5000,
+    "anomaly_pct": 10.0,
+    "unique_incidents": 79,
+    "start_utc": "2026-01-01T00:00:00+00:00",
+    "end_utc": "2026-01-07T22:39:00+00:00"
+  },
+  "validation": {
+    "is_valid": true,
+    "duplicate_count": 0,
+    "missing_non_incident_values": 0,
+    "errors": []
+  },
+  "scenario_distribution": {
+    "cpu_saturation": 1000,
+    "memory_leak": 1000,
+    "disk_exhaustion": 1000,
+    "network_congestion": 1000,
+    "application_degradation": 1000
+  },
+  "splits": [
+    {
+      "split": "train",
+      "records": 35000,
+      "normal_records": 31500,
+      "anomalous_records": 3500,
+      "anomaly_pct": 10.0,
+      "unique_incidents": 54,
+      "start_utc": "2026-01-01T00:00:00+00:00",
+      "end_utc": "2026-01-05T20:39:00+00:00",
+      "scenario_counts": {
+        "cpu_saturation": 700,
+        "memory_leak": 700,
+        "disk_exhaustion": 700,
+        "network_congestion": 700,
+        "application_degradation": 700
+      }
+    },
+    {
+      "split": "val",
+      "records": 7500,
+      "normal_records": 6750,
+      "anomalous_records": 750,
+      "anomaly_pct": 10.0,
+      "unique_incidents": 12,
+      "start_utc": "2026-01-05T20:40:00+00:00",
+      "end_utc": "2026-01-06T21:39:00+00:00",
+      "scenario_counts": {
+        "cpu_saturation": 150,
+        "memory_leak": 150,
+        "disk_exhaustion": 150,
+        "network_congestion": 150,
+        "application_degradation": 150
+      }
+    },
+    {
+      "split": "test",
+      "records": 7500,
+      "normal_records": 6750,
+      "anomalous_records": 750,
+      "anomaly_pct": 10.0,
+      "unique_incidents": 13,
+      "start_utc": "2026-01-06T21:40:00+00:00",
+      "end_utc": "2026-01-07T22:39:00+00:00",
+      "scenario_counts": {
+        "cpu_saturation": 150,
+        "memory_leak": 150,
+        "disk_exhaustion": 150,
+        "network_congestion": 150,
+        "application_degradation": 150
+      }
+    }
+  ],
+  "leakage_and_integrity": {
+    "cross_boundary_incidents": 0,
+    "train_normal_records": 31500,
+    "model_feature_columns": [
+      "cpu_utilization_pct",
+      "memory_utilization_pct",
+      "disk_utilization_pct",
+      "network_in_mbps",
+      "network_out_mbps",
+      "response_latency_ms",
+      "error_rate_pct",
+      "request_count"
+    ],
+    "excluded_metadata_columns": [
+      "timestamp",
+      "instance_id"
+    ],
+    "excluded_evaluation_columns": [
+      "anomaly_label",
+      "anomaly_type",
+      "incident_id"
+    ]
+  },
+  "metric_statistics": {
+    "cpu_utilization_pct": {
+      "min": 7.66,
+      "mean": 42.6324,
+      "std": 14.7047,
+      "p50": 41.022,
+      "p95": 67.2592,
+      "max": 98.989
+    },
+    "memory_utilization_pct": {
+      "min": 33.847,
+      "mean": 52.2762,
+      "std": 6.9485,
+      "p50": 51.6465,
+      "p95": 62.561,
+      "max": 98.995
+    },
+    "disk_utilization_pct": {
+      "min": 33.064,
+      "mean": 47.6776,
+      "std": 7.6675,
+      "p50": 47.181,
+      "p95": 58.0891,
+      "max": 98.971
+    },
+    "network_in_mbps": {
+      "min": 11.665,
+      "mean": 42.3946,
+      "std": 27.3202,
+      "p50": 37.9185,
+      "p95": 63.7184,
+      "max": 351.109
+    },
+    "network_out_mbps": {
+      "min": 12.439,
+      "mean": 56.0537,
+      "std": 36.6936,
+      "p50": 50.104,
+      "p95": 84.536,
+      "max": 465.213
+    },
+    "response_latency_ms": {
+      "min": 0.0,
+      "mean": 71.1614,
+      "std": 138.5166,
+      "p50": 33.177,
+      "p95": 338.8803,
+      "max": 1050.085
+    },
+    "error_rate_pct": {
+      "min": 0.0,
+      "mean": 1.1799,
+      "std": 3.7811,
+      "p50": 0.253,
+      "p95": 6.422,
+      "max": 31.621
+    },
+    "request_count": {
+      "min": 101.0,
+      "mean": 474.1548,
+      "std": 177.8126,
+      "p50": 451.0,
+      "p95": 803.0,
+      "max": 1208.0
+    }
+  }
+}
