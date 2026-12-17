@@ -76,7 +76,13 @@ CloudSentinel-AI/
    ```
    - Swagger UI: `http://127.0.0.1:8000/docs`
    - Endpoints: `GET /health`, `GET /api/v1/model/info`, `GET /api/v1/model/metrics`, `POST /api/v1/predict`, `POST /api/v1/predict/batch`
-8. Run the full test suite:
+8. Run the Phase 5A mock telemetry inference demo (zero AWS calls or charges):
+   ```powershell
+   .\.venv\Scripts\python.exe scripts\collect_telemetry_demo.py
+   ```
+   - Detailed AWS Console setup, IAM policies, training-serving skew notes, cost drivers, and cleanup steps: [docs/AWS_SETUP_GUIDE.md](docs/AWS_SETUP_GUIDE.md)
+   - Least-privilege IAM & CloudWatch templates: `infra/aws/`
+9. Run the full test suite:
    ```powershell
    .\.venv\Scripts\python.exe -m pytest -v
    ```
@@ -87,8 +93,7 @@ CloudSentinel-AI/
 - **Phase 2 (Completed):** Reproducible synthetic telemetry generator (50k records, 5 EC2 instances, 5 anomaly scenarios), schema/integrity validation, incident-safe chronological splits, leakage guards, EDA plots, and dataset quality report.
 - **Phase 3 (Completed):** Causal per-instance feature engineering (53 features), normal-only Isolation Forest (`random_state=42`) & z-score baseline, validation-only tuning, held-out test evaluation, Joblib/JSON serialization, and reusable batch/single-record predictor.
 - **Phase 4 (Completed):** Modular FastAPI backend (`api/`) with Pydantic v2 validation, startup artifact loading, dual-engine inference (`IsolationForest` + `ZScoreThresholdBaseline`) with agreement reporting, restricted CORS, structured JSON logging, Swagger UI, and `TestClient` tests.
-- **Phase 5 (Next):** React + TypeScript + Recharts observability dashboard.
-- **Phase 4:** FastAPI inference & monitoring API with Pydantic schemas and Pytest integration tests.
-- **Phase 5:** React + TypeScript + Recharts observability dashboard.
-- **Phase 6:** AWS infrastructure (Terraform), serverless ingestion/alerting (EventBridge, Lambda, DynamoDB, SNS, S3), Dockerization, and GitHub Actions CI/CD.
+- **Phase 5A (Completed):** AWS Boto3/Botocore CloudWatch telemetry collector (`mock` default mode + `aws` mode), native EC2 vs. CloudWatch Agent vs. custom application metric contracts, `Bytes`-to-Mbps & 1-minute consecutive-window validation, least-privilege IAM & agent templates (`infra/aws/`), AWS Console/skew/cleanup guide, and mocked AWS unit tests.
+- **Phase 5B (Next):** React + TypeScript + Recharts observability dashboard (and/or optional AWS deployment steps upon explicit approval).
+- **Phase 6:** Terraform AWS IaC, Docker, and GitHub Actions CI/CD.
 

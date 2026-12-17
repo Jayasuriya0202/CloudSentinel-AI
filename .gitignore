@@ -43,4 +43,11 @@ tfplan
 .idea/
 .DS_Store
 Thumbs.db
+# AWS credentials and private keys
+.aws/
+credentials
+.env.*
+!.env.example
+*.pem
+*.key
 

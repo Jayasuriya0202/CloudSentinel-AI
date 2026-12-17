@@ -1,0 +1,33 @@
+{
+  "namespace": "CloudSentinel/Application",
+  "collection_period_seconds": 60,
+  "required_dimensions": [
+    "InstanceId"
+  ],
+  "optional_dimensions": [
+    "ServiceName"
+  ],
+  "metrics": [
+    {
+      "metric_name": "ResponseLatencyMs",
+      "unit": "Milliseconds",
+      "statistic": "Average",
+      "mapped_feature": "response_latency_ms",
+      "notes": "Mean request response time in ms per 1-minute bucket."
+    },
+    {
+      "metric_name": "ErrorRatePercent",
+      "unit": "Percent",
+      "statistic": "Average",
+      "mapped_feature": "error_rate_pct",
+      "notes": "Per-minute 5xx/error percentage (0-100). Assumes 1-minute pre-aggregated emission or balanced traffic."
+    },
+    {
+      "metric_name": "RequestCount",
+      "unit": "Count",
+      "statistic": "Sum",
+      "mapped_feature": "request_count",
+      "notes": "Total handled requests summed over each 60-second interval."
+    }
+  ]
+}

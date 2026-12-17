@@ -52,6 +52,11 @@ Build a production-oriented machine learning and AWS cloud monitoring platform (
 2. **Startup artifact loading & zero preprocessing duplication:** `lifespan` loads `isolation_forest_pipeline.joblib`, `baseline_threshold.joblib`, and `model_metadata.json` once into `app.state.inference_service`, delegating feature engineering and scoring directly to `AnomalyPredictor` and `ZScoreThresholdBaseline`.
 3. **Independent dual-engine reporting & input guards:** `POST /api/v1/predict` enforces `14` chronological prior observations for the target `instance_id`; `POST /api/v1/predict/batch` enforces `API_MAX_BATCH_SIZE` (`413` on overflow) and per-instance chronological ordering. Both engines' scores, severities, and contributors are returned alongside `engines_agree` and `agreement_status` without claiming combined accuracy gains or failure probabilities.
 
+### Phase 5A
+1. **Standard AWS credential provider chain (`config/aws_config.py`):** Uses `boto3.session.Session` + `botocore.config.Config` (standard retries and explicit timeouts) without hardcoded access keys or secrets, defaulting to `TELEMETRY_MODE=mock` for zero-cost local development.
+2. **Explicit CloudWatch metric separation & normalization (`ingestion/cloudwatch_metrics.py`, `ingestion/cloudwatch_collector.py`):** Separates native `AWS/EC2` (`CPUUtilization` Avg, `NetworkIn`/`NetworkOut` Sum converted from Bytes to Mbps) from `CWAgent` (`mem_used_percent`, `disk_used_percent` Avg) and `CloudSentinel/Application` (`ResponseLatencyMs` Avg, `ErrorRatePercent` Avg, `RequestCount` Sum). Enforces >= 15 consecutive 1-minute UTC observations, handles `NextToken` pagination and `PartialData`, and rejects missing metrics or irregular intervals rather than fabricating values.
+3. **Training-serving skew awareness (`docs/AWS_SETUP_GUIDE.md`, `infra/aws/`):** Real AWS telemetry predictions remain experimental until recalibrated on real normal baselines; synthetic evaluation metrics (`IF` F1 `0.9048`, `ZScore` F1 `0.9366`) do not represent real-world accuracy. Least-privilege IAM and CloudWatch Agent templates are stored under `infra/aws/` without provisioning any AWS resources.
+
 ## 5. Development Roadmap & Status
 
 | Phase | Scope | Status |
@@ -60,5 +65,6 @@ Build a production-oriented machine learning and AWS cloud monitoring platform (
 | **Phase 2** | Synthetic telemetry generator (50k UTC rows, 5 instances, 5 scenarios), validator, chronological incident-safe splits, EDA & quality report | **Completed** |
 | **Phase 3** | Causal feature engineering, normal-only Isolation Forest & baseline, val-only tuning, held-out test eval, Joblib/JSON export, reusable predictor | **Completed** |
 | **Phase 4** | FastAPI inference & monitoring API, Pydantic v2 validation, dual-engine responses, Swagger UI, structured logging, Pytest `TestClient` suite | **Completed** |
-| **Phase 5** | React + TypeScript + Recharts monitoring UI | Pending |
+| **Phase 5A** | Boto3/Botocore CloudWatch telemetry collector, mock mode, unit normalization, 15-min consecutive validation, IAM/agent templates, mocked tests | **Completed** |
+| **Phase 5B** | React + TypeScript + Recharts monitoring UI | Pending |
 | **Phase 6** | Terraform AWS IaC, Docker, and GitHub Actions CI/CD | Pending |
